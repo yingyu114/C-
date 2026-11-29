@@ -5,17 +5,6 @@ const int N = 200005;
 int t;
 ll a, x, k;
 ll ans;
-/*ll qpow(ll b) //计算2^b
-{
-	ll res = 1, num = 2;
-	while (b>0)
-	{
-		if (b & 1) res *= num;
-		num *= num;
-		b >>= 1;
-	}
-	return res;
-}*/
 bool check(ll m)
 {
 	ll q = m/(k+1);
