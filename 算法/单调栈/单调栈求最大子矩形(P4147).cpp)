@@ -1,0 +1,56 @@
+#include <bits/stdc++.h>
+using namespace std;
+int n, m, h[1005], L[1005], R[1005], ans; //L[i]:元素i开始往左遇到的第一个小于h[i]的位置  R[i]:从右遇到的第一个小于h[i]的位置
+char a[1005][1005];
+stack<int> st;
+void getL()
+{
+	while (!st.empty()) st.pop();
+	for (int i = 1; i <= m; ++i)
+	{
+		while (!st.empty() && h[i] <= h[st.top()])
+		{
+			st.pop();
+		}
+		if (st.empty()) L[i] = 0;
+		else L[i] = st.top();
+		st.push(i);
+	}
+}
+void getR()
+{
+	while (!st.empty()) st.pop();
+	for (int i = m; i >= 1; --i)
+	{
+		while (!st.empty() && h[i] <= h[st.top()])
+		{
+			st.pop();
+		}
+		if (st.empty()) R[i] = m+1;
+		else R[i] = st.top();
+		st.push(i);
+	}
+}
+int main()
+{
+	ios::sync_with_stdio(false);
+	cin.tie(0);
+	cin >> n >> m;
+	for (int i = 1; i <= n; ++i)
+	{
+		for (int j = 1; j <= m; ++j)
+		{
+			cin >> a[i][j];
+			if (a[i][j] == 'F') h[j]++;
+			else h[j] = 0;
+		}
+		getL();
+		getR();
+		for (int j = 1; j <= m; ++j)
+		{
+			ans = max(ans, (R[j]-L[j]-1)*h[j]);
+		}
+	}
+	cout << ans*3;
+	return 0;
+}
